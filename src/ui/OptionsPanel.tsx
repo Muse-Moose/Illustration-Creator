@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { CharacterConfig, Item, Palette, PaintRole, PropConfig, Scene } from '../engine/types';
 import { isValidHex, normaliseHex } from '../engine/color';
-import { PROP_HAS_SECOND, PROP_LABELS } from '../art/props';
+import { NATURAL_PROPS, PROP_HAS_SECOND, PROP_LABELS } from '../art/props';
 import { Chips, Icon, IconButton, Row, Section, Swatches, Toggle } from './controls';
 
 interface Props {
@@ -227,6 +227,13 @@ function CharacterOptions({ c, set, p }: { c: CharacterConfig; set: (o: Partial<
 function PropOptions({ c, set, p }: { c: PropConfig; set: (o: Partial<PropConfig>) => void; p: Palette }) {
   const paint = paintOptions(p);
   const second = PROP_HAS_SECOND[c.prop];
+  if (NATURAL_PROPS.has(c.prop)) {
+    return (
+      <Section title={PROP_LABELS[c.prop]}>
+        <p className="hint">Plants keep their natural colours, so this one doesn’t change with your palette.</p>
+      </Section>
+    );
+  }
   return (
     <Section title={PROP_LABELS[c.prop]}>
       <Row label={second ? 'Main colour' : 'Colour'}>

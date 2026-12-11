@@ -159,3 +159,21 @@ export function onFill(p: Palette, fill: string): string {
 
 export const SKIN_TONES = SKIN;
 export const HAIR_COLOURS = HAIR;
+
+const shadeCache = new Map<string, string>();
+/** A slightly darker (amt < 0) or lighter (amt > 0) version of a fill, for flat depth. */
+export function shade(hexIn: string, amt = -0.07): string {
+  const key = hexIn + amt;
+  let v = shadeCache.get(key);
+  if (!v) {
+    const c = lch(hexIn);
+    v = hex({ ...c, l: c.l + amt });
+    shadeCache.set(key, v);
+  }
+  return v;
+}
+
+/** Depth tone for an overlapping part: darker on light fills, lighter on dark ones. */
+export function depth(hexIn: string): string {
+  return shade(hexIn, lch(hexIn).l < 0.45 ? 0.09 : -0.07);
+}

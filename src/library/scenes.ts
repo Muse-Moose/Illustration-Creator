@@ -61,12 +61,12 @@ export const PRESETS: Preset[] = [
     tags: ['transcription', 'ai', 'summary', 'speech', 'voice', 'notes', 'documentation', 'record', 'talking', 'microphone', 'case notes', 'automation'],
     build: () =>
       scene('speech-to-summary', 'Speech to summary', [
-        thing('bush', 120, 560, 0.9, { colour: 'n1' }),
+        thing('bush', 120, 560, 0.9, {}),
         person(190, 560, { skin: 's5', hairStyle: 'side', top: 'collar', topColour: 'a1', expression: 'talking', arms: 'talk' }),
         thing('speechWave', 330, 236, 0.9, {}, true),
         thing('arrow', 470, 330, 0.9),
         thing('summary', 620, 520, 1.35),
-        thing('bush', 700, 560, 0.7, { colour: 'n1' }),
+        thing('bush', 700, 560, 0.7, {}),
       ], { backdrop: 'ground', backdropColour: 'n1' }),
   },
   {
@@ -92,7 +92,7 @@ export const PRESETS: Preset[] = [
         thing('plant', 110, 560, 0.85),
         person(270, 560, { ...olderClient, body: 'wheelchair', arms: 'lap', expression: 'smile', topColour: 'a3' }),
         person(460, 560, { skin: 's2', hairStyle: 'bun', top: 'longsleeve', topColour: 'a1', arms: 'hold', holding: 'phone', holdColour: 'n5', expression: 'smile' }, 1, true),
-        thing('bush', 560, 565, 0.8, { colour: 'n1' }),
+        thing('bush', 560, 565, 0.8, {}),
       ], { backdrop: 'ground', backdropColour: 'n1' }),
   },
   {
@@ -101,11 +101,11 @@ export const PRESETS: Preset[] = [
     tags: ['work', 'laptop', 'computer', 'office', 'typing', 'desk', 'remote', 'focus', 'sitting', 'table', 'email'],
     build: () =>
       scene('laptop-work', 'Working at a laptop', [
-        thing('chair', 330, 540),
-        person(330, 540, { skin: 's2', hairStyle: 'ponytail', glasses: true, top: 'tee', topColour: 'a1', body: 'sit', arms: 'type', expression: 'smile' }),
-        thing('table', 470, 540, 1.05),
-        thing('laptop', 415, 422, 1, {}, true),
-        thing('plant', 560, 422, 0.6),
+        thing('chair', 360, 548),
+        person(360, 548, { skin: 's2', hairStyle: 'ponytail', glasses: true, top: 'tee', topColour: 'a1', body: 'sit', arms: 'type', expression: 'smile' }),
+        thing('table', 400, 548, 1.1),
+        thing('laptop', 368, 425, 1.05),
+        thing('plant', 520, 425, 0.6),
       ], { backdrop: 'circle' }),
   },
   {
