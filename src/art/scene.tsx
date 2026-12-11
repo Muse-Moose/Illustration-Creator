@@ -2,7 +2,7 @@ import type { Item, Palette, Scene } from '../engine/types';
 import { roleHex } from '../engine/color';
 import { Character } from './character';
 import { Prop } from './props';
-import { ScaleContext } from './primitives';
+import { Outlined, ScaleContext } from './primitives';
 
 export function itemTransform(it: Item) {
   return `translate(${it.x} ${it.y}) scale(${it.flip ? -it.scale : it.scale} ${it.scale})`;
@@ -11,7 +11,7 @@ export function itemTransform(it: Item) {
 export function ItemArt({ it, p }: { it: Item; p: Palette }) {
   return (
     <ScaleContext.Provider value={it.scale}>
-      {it.kind === 'character' ? <Character c={it.character} p={p} /> : <Prop c={it.prop} p={p} />}
+      {it.kind === 'character' ? <Character c={it.character} p={p} /> : <Outlined><Prop c={it.prop} p={p} /></Outlined>}
     </ScaleContext.Provider>
   );
 }

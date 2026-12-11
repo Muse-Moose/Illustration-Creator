@@ -4,8 +4,8 @@
 // and merge (sleeve into torso, trouser leg into hips), so there are no seams.
 import type { ReactNode } from 'react';
 import type { CharacterConfig, Palette } from '../engine/types';
-import { depth, roleHex, shade } from '../engine/color';
-import { Detail, DetailCircle, Limb, add, type Pt } from './primitives';
+import { depth, roleHex } from '../engine/color';
+import { Detail, DetailCircle, Limb, Outlined, add, type Pt } from './primitives';
 import {
   EAR_L, EAR_R, FIST, HAND, HEAD, NECK, SHOE, SOLE, curls, dist, forearm, rotTo, shin, shortSleeve,
   sleeveLower, sleeveUpper, thigh, trouserShin, trouserThigh, upperArm,
@@ -159,7 +159,7 @@ function ArmPart({ arm, c, p, isRight }: { arm: Arm; c: CharacterConfig; p: Pale
   const skin = p.skin[c.skin];
   const topBase = roleHex(p, c.topColour);
   // A front arm crosses the torso: a depth tone keeps its silhouette readable.
-  const top = arm.front ? depth(topBase) : topBase;
+  const top = topBase; // flat: the outline separates a front arm from the torso
   const [s, e, h] = arm.pts;
   const long = LONG.has(c.top);
   const grip = arm.front || (isRight && c.holding !== 'none');
@@ -170,28 +170,32 @@ function ArmPart({ arm, c, p, isRight }: { arm: Arm; c: CharacterConfig; p: Pale
   const fa = dist(e, h);
   return (
     <g>
-      <Part d={upperArm(ua)} a={s} b={e} fill={skin} />
-      <Part d={forearm(fa)} a={e} b={h} fill={skin} />
-      {long ? (
-        <>
-          <Part d={sleeveUpper(ua)} a={s} b={e} fill={top} />
-          <Part d={sleeveLower(fa * 0.8)} a={e} b={h} fill={top} />
-        </>
-      ) : (
-        <Part d={shortSleeve(ua * 0.58)} a={s} b={e} fill={top} />
-      )}
+      <Outlined>
+        <Part d={upperArm(ua)} a={s} b={e} fill={skin} />
+        <Part d={forearm(fa)} a={e} b={h} fill={skin} />
+      </Outlined>
+      <Outlined>
+        {long ? (
+          <>
+            <Part d={sleeveUpper(ua)} a={s} b={e} fill={top} />
+            <Part d={sleeveLower(fa * 0.8)} a={e} b={h} fill={top} />
+          </>
+        ) : (
+          <Part d={shortSleeve(ua * 0.58)} a={s} b={e} fill={top} />
+        )}
+      </Outlined>
       {!isRight && c.stick && (
-        <g>
+        <Outlined>
           <Limb pts={[add(h, 1, 6), [h[0] - 3, -2]]} widths={[3.6, 3.6]} fill={p.brown} />
           <Detail d={`M${h[0] + 1},${h[1] + 6} q0,-10 8,-10 q5,0 5,5`} color={p.brown} />
-        </g>
+        </Outlined>
       )}
-      {isRight && c.holding !== 'none' && <Held c={c} p={p} at={add(h, 0, 6)} ang={handAng + 90} />}
-      <path
+      {isRight && c.holding !== 'none' && <Outlined><Held c={c} p={p} at={add(h, 0, 6)} ang={handAng + 90} /></Outlined>}
+      <Outlined><path
         d={grip ? FIST : HAND}
         fill={skin}
         transform={`translate(${handAt[0].toFixed(2)} ${handAt[1].toFixed(2)}) rotate(${handAng.toFixed(2)}) scale(${isRight ? -0.8 : 0.8} 0.8)`}
-      />
+      /></Outlined>
     </g>
   );
 }
@@ -248,7 +252,7 @@ function Legs({ c, p, sk }: { c: CharacterConfig; p: Palette; sk: Skeleton }) {
   const bottom = roleHex(p, c.bottomColour);
   const shoe = roleHex(p, c.shoeColour);
   const b = sk.hipY;
-  const farShade = sk.seated || c.body === 'walk';
+  const farShade = false; // flat colour; outlines carry the overlap
   const [farLeg, nearLeg] = sk.legs;
   const fk = nearLeg.pts[1];
   const fa = nearLeg.pts[2];
@@ -277,31 +281,49 @@ function Legs({ c, p, sk }: { c: CharacterConfig; p: Palette; sk: Skeleton }) {
         const [h, k, a] = l.pts;
         return (
           <g key={i}>
-            <Part d={thigh(dist(h, k))} a={h} b={k} fill={tone(l, skin)} />
-            <Part d={shin(dist(k, a))} a={k} b={a} fill={tone(l, skin)} mirror={mirrorShin(l)} />
-            <path d={SHOE} fill={tone(l, shoe)} transform={`translate(${a[0]} ${a[1] + 12}) scale(${l.dir} 1)`} />
-            <path d={SOLE} fill={depth(tone(l, shoe))} transform={`translate(${a[0]} ${a[1] + 12}) scale(${l.dir} 1)`} />
+            <Outlined>
+              <Part d={thigh(dist(h, k))} a={h} b={k} fill={tone(l, skin)} />
+              <Part d={shin(dist(k, a))} a={k} b={a} fill={tone(l, skin)} mirror={mirrorShin(l)} />
+            </Outlined>
+            <Outlined>
+              <path d={SHOE} fill={tone(l, shoe)} transform={`translate(${a[0]} ${a[1] + 12}) scale(${l.dir} 1)`} />
+              <path d={SOLE} fill={depth(tone(l, shoe))} transform={`translate(${a[0]} ${a[1] + 12}) scale(${l.dir} 1)`} />
+            </Outlined>
           </g>
         );
       })}
-      {(c.bottom === 'trousers' || c.bottom === 'shorts') && (
-        <g>
-          {sk.legs.map((l, i) => {
+      {(c.bottom === 'trousers' || c.bottom === 'shorts') &&
+        (() => {
+          const leg = (l: Leg) => {
             const [h, k, a] = l.pts;
             const col = tone(l, bottom);
             return c.bottom === 'trousers' ? (
-              <g key={i}>
+              <g>
                 <Part d={trouserThigh(dist(h, k))} a={h} b={k} fill={col} />
                 <Part d={trouserShin(dist(k, a) - 3)} a={k} b={a} fill={col} />
               </g>
             ) : (
-              <Part key={i} d={trouserThigh(dist(h, k) * 0.78)} a={h} b={k} fill={col} />
+              <Part d={trouserThigh(dist(h, k) * 0.78)} a={h} b={k} fill={col} />
             );
-          })}
-          <path d={hips} fill={bottom} />
-        </g>
-      )}
-      {skirt && <path d={skirt} fill={bottom} />}
+          };
+          // Seated, the near leg overlaps the far one and needs its own contour.
+          return sk.seated ? (
+            <g>
+              <Outlined>{leg(farLeg)}</Outlined>
+              <Outlined>
+                {leg(nearLeg)}
+                <path d={hips} fill={bottom} />
+              </Outlined>
+            </g>
+          ) : (
+            <Outlined>
+              {leg(farLeg)}
+              {leg(nearLeg)}
+              <path d={hips} fill={bottom} />
+            </Outlined>
+          );
+        })()}
+      {skirt && <Outlined><path d={skirt} fill={bottom} /></Outlined>}
     </g>
   );
 }
@@ -387,9 +409,10 @@ function Face({ c, p, cy }: { c: CharacterConfig; p: Palette; cy: number }) {
     c.expression === 'worried' ? `M-9,${cy - 7} L-4,${cy - 9} M4,${cy - 9} L9,${cy - 7}`
       : c.expression === 'surprised' ? `M-9,${cy - 10} Q-6.5,${cy - 12} -4,${cy - 10} M4,${cy - 10} Q6.5,${cy - 12} 9,${cy - 10}`
         : c.expression === 'thinking' ? `M4,${cy - 10} L9,${cy - 9}`
-          : null;
+          : `M-9.5,${cy - 8} Q-7,${cy - 10} -4,${cy - 8.6} M4,${cy - 8.6} Q7,${cy - 10} 9.5,${cy - 8}`;
   return (
     <g>
+      <Detail d={`M${0.8 + ex},${cy + 0.5} q1.8,2.6 -0.8,3.2`} color={ink} />
       <circle cx={-6.5 + ex} cy={eyeY} r={1.8} fill={ink} />
       <circle cx={6.5 + ex} cy={eyeY} r={1.8} fill={ink} />
       {brows && <Detail d={brows} color={ink} />}
@@ -412,21 +435,23 @@ function Head({ c, p }: { c: CharacterConfig; p: Palette }) {
     const face = 'M0,-297 C8.6,-297 14.2,-291 14.2,-282.6 C14.2,-272 8,-263.6 0,-263.6 C-8,-263.6 -14.2,-272 -14.2,-282.6 C-14.2,-291 -8.6,-297 0,-297 Z';
     return (
       <g>
-        <path d="M0,-306.6 C-14,-306.6 -23,-298.6 -24.6,-286 C-26,-272 -25,-262 -27,-252 C-29,-242 -33,-234 -34,-228 C-22,-220 -10,-216 0,-215 C10,-216 22,-220 34,-228 C33,-234 29,-242 27,-252 C25,-262 26,-272 24.6,-286 C23,-298.6 14,-306.6 0,-306.6 Z" fill={scarf} />
+        <Outlined><path d="M0,-306.6 C-14,-306.6 -23,-298.6 -24.6,-286 C-26,-272 -25,-262 -27,-252 C-29,-242 -33,-234 -34,-228 C-22,-220 -10,-216 0,-215 C10,-216 22,-220 34,-228 C33,-234 29,-242 27,-252 C25,-262 26,-272 24.6,-286 C23,-298.6 14,-306.6 0,-306.6 Z" fill={scarf} /></Outlined>
         <path d="M-26.6,-250 C-18,-239 -5,-235 9,-237.6 C3,-231 -10,-229.4 -21,-235.6 C-24,-239 -25.6,-244 -26.6,-250 Z" fill={depth(scarf)} />
         <path d={face} fill={depth(scarf)} transform="translate(0 -282) scale(1.13 1.1) translate(0 282)" />
-        <path d={face} fill={skin} />
+        <Outlined><path d={face} fill={skin} /></Outlined>
         <Face c={c} p={p} cy={-281} />
       </g>
     );
   }
   return (
     <g>
-      <path d={EAR_L} fill={skin} />
-      <path d={EAR_R} fill={skin} />
-      <path d={HEAD} fill={skin} />
+      <Outlined>
+        <path d={EAR_L} fill={skin} />
+        <path d={EAR_R} fill={skin} />
+        <path d={HEAD} fill={skin} />
+      </Outlined>
       <Face c={c} p={p} cy={HEAD_Y} />
-      <HairFront c={c} p={p} />
+      <Outlined><HairFront c={c} p={p} /></Outlined>
     </g>
   );
 }
@@ -469,20 +494,20 @@ export function Character({ c, p }: { c: CharacterConfig; p: Palette }) {
   const skin = p.skin[c.skin];
   return (
     <g>
-      <g transform={`scale(${bs})`}>{c.body === 'wheelchair' && <WheelchairBack p={p} />}</g>
-      <g transform={headT}><HairBack c={c} p={p} /></g>
+      <g transform={`scale(${bs})`}>{c.body === 'wheelchair' && <Outlined><WheelchairBack p={p} /></Outlined>}</g>
+      <g transform={headT}><Outlined><HairBack c={c} p={p} /></Outlined></g>
       <g transform={`scale(${bs})`}>
         {!sk.arms.L.front && <ArmPart arm={sk.arms.L} c={c} p={p} isRight={false} />}
         {!sk.arms.R.front && <ArmPart arm={sk.arms.R} c={c} p={p} isRight />}
         <Legs c={c} p={p} sk={sk} />
-        <path d={NECK} fill={shade(skin, -0.05)} transform={`translate(0 ${sk.dy})`} />
-        <Torso c={c} p={p} dy={sk.dy} />
+        <Outlined><path d={NECK} fill={skin} transform={`translate(0 ${sk.dy})`} /></Outlined>
+        <Outlined><Torso c={c} p={p} dy={sk.dy} /></Outlined>
       </g>
       <g transform={headT}><Head c={c} p={p} /></g>
       <g transform={`scale(${bs})`}>
         {sk.arms.L.front && <ArmPart arm={sk.arms.L} c={c} p={p} isRight={false} />}
         {sk.arms.R.front && <ArmPart arm={sk.arms.R} c={c} p={p} isRight />}
-        {c.body === 'wheelchair' && <WheelchairFront p={p} />}
+        {c.body === 'wheelchair' && <Outlined><WheelchairFront p={p} /></Outlined>}
       </g>
     </g>
   );

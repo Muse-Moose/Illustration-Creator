@@ -1,22 +1,43 @@
-// Shared drawing primitives for the flat, outline-free style.
+// Shared drawing primitives for the flat, outlined style.
 //
 // Rules every piece of art follows:
-// 1. Shapes are flat fills. No outlines on bodies or objects.
-// 2. Body parts are single continuous shapes (tapered limbs with rounded
-//    joints); same-colour overlaps merge into one silhouette.
-// 3. The only strokes are detail lines (glasses, lanyards, arrows, pens),
-//    and they all use ONE width in scene units, whatever the item's scale.
+// 1. Shapes are flat fills with no shading or gradients.
+// 2. Every part is wrapped in <Outlined>: one dark-navy contour around its
+//    silhouette only, so a body part never shows internal seams, while a
+//    part that overlaps another (a hand over a sleeve, an arm over a torso)
+//    gets a line where it overlaps.
+// 3. Outlines and detail lines share ONE width in scene units, whatever
+//    the item's scale.
 import { createContext, useContext, type ReactNode } from 'react';
 
 export type Pt = readonly [number, number];
 
-/** Detail line width in scene units. */
-export const LINE = 2.2;
+/** Outline and detail line width in scene units. */
+export const LINE = 2;
+/** The one line colour, a deep navy rather than pure black. */
+export const OUTLINE = '#272a45';
 
 /** Current item scale, so detail lines can stay one width across items. */
 export const ScaleContext = createContext(1);
 /** Detail line width in the current item's local units. */
 export const useLine = () => LINE / useContext(ScaleContext);
+
+/**
+ * Draws its children twice: first with a thick navy stroke (which shows only
+ * outside the silhouette), then plain on top. The result is a single clean
+ * contour around the union of the children.
+ */
+export function Outlined({ children }: { children: ReactNode }) {
+  const w = useLine();
+  return (
+    <g>
+      <g stroke={OUTLINE} strokeWidth={w * 2} strokeLinejoin="round" strokeLinecap="round">
+        {children}
+      </g>
+      {children}
+    </g>
+  );
+}
 
 export function Detail({ d, color, opacity, dash }: { d: string; color: string; opacity?: number; dash?: boolean }) {
   const w = useLine();

@@ -7,7 +7,7 @@ import { Blob, Detail } from './primitives';
 
 type Draw = (p: Palette, a: string, b: string) => JSX.Element;
 
-const SH = 6; // shadow plane offset
+const SH = 0; // no shadow planes: outlines separate white objects from the page
 
 const sparklePath = (cx: number, cy: number, r: number) => {
   const k = r * 0.16;

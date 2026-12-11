@@ -39,14 +39,13 @@ Everything happens on one screen, with no navigation. It has a single user (the 
 
 **Interface.** Quiet, neutral, minimal and clean. The illustration is the only colourful thing on screen. Options appear only when they're needed.
 
-**Illustrations.** An original flat style built on unDraw's principles (changed 2026-12-11, replacing the earlier outlined style):
+**Illustrations.** An original flat, outlined style that learns from how BYOS draws (changed 2026-12-11; no BYOS artwork is copied):
 
-- flat fills with no outlines on bodies or objects
-- continuous body parts: each limb is one tapered shape with rounded joints, so there are no seams at shoulders or hips
-- depth from flat tone shifts on far or overlapping parts (a darker shade on light colours, a lighter one on dark colours), not from lines
-- one detail line weight for everything (glasses, lanyards, arrows, signatures), the same in every object at any scale
-- white objects get a flat offset shadow plane so they read on white
-- minimal faces: dot eyes and a simple mouth that still show expression
+- flat fills with no shading, gradients or shadows
+- one thin deep-navy outline around every part, the same width everywhere at any scale
+- outlines follow each part's silhouette only, so limbs never show seams; a part that overlaps another (a hand over a sleeve, an arm over a body) gets a line where it overlaps
+- body parts drawn as real vector contours: tapered arms and legs with a calf curve, hands with a thumb, a jaw and ears
+- slim proportions and simple line faces: brows, a small nose, dot eyes and a mouth that shows expression
 - mostly neutral colours, with the chosen colours used as accents
 
 **People reflect Singapore:**

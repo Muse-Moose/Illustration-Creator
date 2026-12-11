@@ -7,13 +7,13 @@
 const f = (n: number) => +n.toFixed(2);
 
 /** Upper arm, skin. Rounded at both ends so it merges into shoulder and elbow. */
-export function upperArm(L: number, w = 11) {
+export function upperArm(L: number, w = 9.2) {
   const h = w / 2;
   return `M${-h},0 C${f(-h - 0.9)},${f(L * 0.28)} ${f(-h + 0.2)},${f(L * 0.72)} ${f(-h + 1.1)},${L} C${f(-h + 1.2)},${f(L + 5.4)} ${f(h - 1.2)},${f(L + 5.4)} ${f(h - 1.1)},${L} C${f(h - 0.3)},${f(L * 0.7)} ${f(h + 0.8)},${f(L * 0.3)} ${h},0 C${f(h - 0.4)},-6.2 ${f(-h + 0.4)},-6.2 ${-h},0 Z`;
 }
 
 /** Forearm, skin: fuller below the elbow, narrow at the wrist. */
-export function forearm(L: number, w = 9.6) {
+export function forearm(L: number, w = 8) {
   const h = w / 2;
   return `M${-h},0 C${f(-h - 0.7)},${f(L * 0.3)} ${f(-h + 0.7)},${f(L * 0.8)} ${f(-h + 1.2)},${L} L${f(h - 1.2)},${L} C${f(h - 0.4)},${f(L * 0.75)} ${f(h + 0.8)},${f(L * 0.28)} ${h},0 C${f(h - 0.3)},-5.2 ${f(-h + 0.3)},-5.2 ${-h},0 Z`;
 }
@@ -27,44 +27,44 @@ export const FIST =
   'M-4.6,0 C-6.4,2.4 -6.6,8 -5,11.6 C-3.6,14.6 1.6,15.2 4.4,13 C6.6,11.2 6.8,6.2 5.6,3.4 C7.4,3.6 8.6,2.4 8,1 C7.2,-0.6 4.4,-1.6 1.4,-1.8 C-1,-2 -3.4,-1.4 -4.6,0 Z';
 
 /** Thigh, skin. */
-export function thigh(L: number, w = 16.5) {
+export function thigh(L: number, w = 14) {
   const h = w / 2;
   return `M${-h},0 C${f(-h - 0.9)},${f(L * 0.34)} ${f(-h + 1.6)},${f(L * 0.8)} ${f(-h + 2.6)},${L} C${f(-h + 2.8)},${f(L + 6.4)} ${f(h - 2.8)},${f(L + 6.4)} ${f(h - 2.6)},${L} C${f(h - 1.4)},${f(L * 0.74)} ${f(h + 1)},${f(L * 0.3)} ${h},0 C${f(h - 0.6)},-7 ${f(-h + 0.6)},-7 ${-h},0 Z`;
 }
 
 /** Shin with a calf curve on the back (-x) side, narrow at the ankle. */
-export function shin(L: number, w = 11.4) {
+export function shin(L: number, w = 9.6) {
   const h = w / 2;
   return `M${-h},0 C${f(-h - 1.8)},${f(L * 0.2)} ${f(-h - 1.4)},${f(L * 0.46)} ${f(-h + 0.4)},${f(L * 0.66)} C${f(-h + 1.4)},${f(L * 0.84)} ${f(-h + 1.6)},${f(L * 0.95)} ${f(-h + 1.8)},${L} L${f(h - 1.6)},${L} C${f(h - 1.4)},${f(L * 0.88)} ${f(h - 0.8)},${f(L * 0.62)} ${f(h - 0.2)},${f(L * 0.42)} C${f(h + 0.4)},${f(L * 0.24)} ${f(h + 0.4)},${f(L * 0.08)} ${h},0 C${f(h - 0.4)},-6 ${f(-h + 0.4)},-6 ${-h},0 Z`;
 }
 
 /** Trouser thigh: a straight, slightly tapered drape. */
-export function trouserThigh(L: number, w = 22) {
+export function trouserThigh(L: number, w = 19) {
   const h = w / 2;
   return `M${-h},0 C${f(-h - 0.4)},${f(L * 0.4)} ${f(-h + 1.6)},${f(L * 0.85)} ${f(-h + 2.4)},${L} C${f(-h + 2.4)},${f(L + 7.6)} ${f(h - 2.4)},${f(L + 7.6)} ${f(h - 2.4)},${L} C${f(h - 1.6)},${f(L * 0.8)} ${f(h + 0.4)},${f(L * 0.36)} ${h},0 C${f(h - 0.6)},-8 ${f(-h + 0.6)},-8 ${-h},0 Z`;
 }
 
 /** Trouser shin: straight leg with a gently curved hem. */
-export function trouserShin(L: number, top = 17.2, hem = 15.6) {
+export function trouserShin(L: number, top = 15, hem = 13.6) {
   const a = top / 2;
   const b = hem / 2;
   return `M${-a},0 C${f(-a + 0.2)},${f(L * 0.5)} ${f(-b - 0.2)},${f(L * 0.8)} ${-b},${L} Q0,${f(L + 2.6)} ${b},${L} C${f(b + 0.2)},${f(L * 0.8)} ${f(a - 0.2)},${f(L * 0.5)} ${a},0 C${f(a - 0.4)},-6.4 ${f(-a + 0.4)},-6.4 ${-a},0 Z`;
 }
 
 /** Sleeve over the upper arm, with a straight, slightly flared hem. */
-export function shortSleeve(L: number, w = 15.5) {
+export function shortSleeve(L: number, w = 13.4) {
   const h = w / 2;
   return `M${-h},0 C${f(-h - 0.6)},${f(L * 0.4)} ${f(-h - 0.3)},${f(L * 0.75)} ${f(-h - 0.4)},${L} L${f(h + 0.4)},${f(L + 0.6)} C${f(h + 0.3)},${f(L * 0.75)} ${f(h + 0.6)},${f(L * 0.4)} ${h},0 C${f(h - 0.4)},-8 ${f(-h + 0.4)},-8 ${-h},0 Z`;
 }
 
 /** Upper part of a long sleeve (to just past the elbow). */
-export function sleeveUpper(L: number, w = 14.6) {
+export function sleeveUpper(L: number, w = 12.6) {
   const h = w / 2;
   return `M${-h},0 C${f(-h - 0.6)},${f(L * 0.35)} ${f(-h + 0.4)},${f(L * 0.8)} ${f(-h + 0.8)},${L} C${f(-h + 0.8)},${f(L + 7)} ${f(h - 0.8)},${f(L + 7)} ${f(h - 0.8)},${L} C${f(h - 0.2)},${f(L * 0.75)} ${f(h + 0.6)},${f(L * 0.3)} ${h},0 C${f(h - 0.4)},-8 ${f(-h + 0.4)},-8 ${-h},0 Z`;
 }
 
 /** Lower part of a long sleeve, ending in a cuff before the wrist. */
-export function sleeveLower(L: number, w = 13) {
+export function sleeveLower(L: number, w = 11) {
   const h = w / 2;
   const c = h - 1;
   return `M${-h},0 C${f(-h - 0.4)},${f(L * 0.35)} ${f(-c)},${f(L * 0.8)} ${-c},${L} L${c},${L} C${c},${f(L * 0.8)} ${f(h + 0.4)},${f(L * 0.35)} ${h},0 C${f(h - 0.3)},-6.6 ${f(-h + 0.3)},-6.6 ${-h},0 Z`;
