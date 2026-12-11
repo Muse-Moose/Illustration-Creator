@@ -128,10 +128,9 @@ function Features({ view, expression, ink, glasses }: { view: View; expression: 
 }
 
 // ---- Hair -----------------------------------------------------------------------
-// Authored in the front view. The turn view shifts hair back over the fuller
-// skull (and flips anything that hangs at the back, such as a ponytail).
+// Front and turned hair are authored separately. Hair that hangs at the back
+// (long, bob, bun, ponytail) is a separate back layer.
 
-const TURN_SHIFT = 'translate(-1.6 0)';
 
 /** Scalloped curly silhouette along an ellipse, closed by a hairline. */
 function curls(cx: number, cy: number, rx: number, ry: number, from: number, to: number, n: number, bump: number, hairline: string) {
@@ -169,6 +168,22 @@ HAIR_FRONT.ponytail = HAIR_FRONT.bun;
 HAIR_FRONT.curly = curls(0, -35, 20.6, 17.6, 186, 354, 8, 0.64, 'L19.4,-30 C16.4,-37.6 8.4,-40.6 0,-40.6 C-8.4,-40.6 -16.4,-37.6 -19.4,-30');
 HAIR_FRONT.curlyshort = curls(0, -36, 22.4, 19, 168, 372, 11, 0.62, 'L21.2,-27 C18,-38.6 9.4,-41.6 0,-41.6 C-9.4,-41.6 -18,-38.6 -21.2,-27');
 
+// Turned hair is drawn for the turned skull: more hair at the back, the
+// hairline set behind the ear, and the fringe weighted to the facing side.
+const BEHIND_EAR = 'C-22.8,-28 -21.8,-25 -20,-23 C-18.4,-25 -17.4,-29 -17,-33.6 C-14,-35.6 -10.4,-35 -8.4,-32';
+const HAIR_TURN: Partial<Record<HeadHair, string>> = {
+  short: `M19.8,-32.5 C21.4,-44 13,-53.6 -1,-53.6 C-15,-53.6 -23.4,-45 -23,-33 ${BEHIND_EAR} L-7.6,-37.4 C-3,-40.6 3,-39.4 6,-42.2 C9,-39.6 13.6,-39.6 16.4,-41 C18.2,-38.6 19.4,-35.6 19.8,-32.5 Z`,
+  side: `M20,-27.6 C21.8,-41 15,-53.6 1,-54.4 C-13,-55 -23.4,-46 -23,-33 ${BEHIND_EAR} L-7.6,-38 C-4,-43 0,-45 2,-47 C5,-42.6 11,-40.4 16,-40.6 C18.4,-37 19.6,-32.6 20,-27.6 Z`,
+  buzz: 'M19.4,-34 C20,-45 12,-51.8 -1.4,-51.8 C-14,-51.8 -21.6,-45 -21.6,-34 C-21.4,-29 -20.6,-26.4 -19.4,-24.6 C-18,-27 -17.4,-30.6 -17,-33.6 C-14,-35.4 -10.6,-35 -8.6,-32.4 L-8,-38.4 C-2,-41.4 8,-41.6 15,-41 C17.2,-39 18.6,-36.6 19.4,-34 Z',
+  bun: 'M19.6,-32 C20.6,-45 12,-53.8 -1.4,-53.8 C-15,-53.8 -22.6,-45 -22.4,-33 C-22,-28.6 -21,-26 -19.6,-24.4 C-18.2,-27 -17.4,-30.6 -17,-33.6 C-14,-35.4 -10.6,-35 -8.6,-32.4 C-7,-38 -2,-42.4 5,-42.8 C11,-43 16.6,-39.6 19.6,-32 Z',
+  bob: 'M21,-22 C22.6,-41 15,-53.4 -1,-53.6 C-17,-53.6 -24.4,-41 -23.4,-18 C-20,-16.6 -14,-16.6 -10.4,-18 C-10.6,-26 -10.4,-32 -8.6,-36.4 L16,-36.4 C17.4,-33.4 18,-29 18.4,-24 C19.4,-22.6 20.4,-22 21,-22 Z',
+  long: 'M20.2,-19 C22,-38 16,-53.6 1,-54.4 C-14,-55 -23.6,-45 -23.2,-30 C-23,-24 -22,-16 -19,-8 C-16,-9 -13.6,-11 -12.6,-14 C-11.6,-22 -10,-31 -8,-38 C-4,-43 0,-45 2,-47 C5,-42 10,-39.6 14,-39 C17,-33 18.6,-26 20.2,-19 Z',
+  balding: 'M-20.4,-29 C-21.2,-35 -20,-40 -16.6,-43.6 C-16.4,-40 -15.6,-37 -14,-35 C-16,-34.6 -18,-32.4 -20.4,-29 Z',
+};
+HAIR_TURN.ponytail = HAIR_TURN.bun;
+HAIR_TURN.curly = curls(-2, -35, 21.6, 17.6, 185, 352, 8, 0.64, 'L19.6,-31 C16,-38 9,-40.6 2,-40.6 C-4,-40.6 -7.6,-38 -8.4,-33 C-11,-35 -14.4,-35.4 -17,-33.6 C-19,-33 -21.6,-33.4 -23.5,-36.5');
+HAIR_TURN.curlyshort = curls(-2, -36, 23, 19, 160, 375, 11, 0.62, 'C17,-39 10,-41.6 2,-41.6 C-4,-41.6 -7.6,-39 -8.4,-33 C-10.6,-35 -14,-35.6 -17,-33.6 C-18,-31 -19.6,-29.6 -23.6,-29.5');
+
 const HAIR_BACK: Partial<Record<HeadHair, string>> = {
   long:
     'M-20,-36 C-22,-47 -10,-50 0,-50 C10,-50 22,-47 20,-36 C22,-20 23,-5 26.4,8 C20,10.4 12,10.4 6,8.4 L-6,8.4 C-12,10.4 -20,10.4 -26.4,8 C-23,-5 -22,-20 -20,-36 Z',
@@ -183,7 +198,7 @@ function HairBackShape({ spec }: { spec: HeadSpec }) {
   const d = HAIR_BACK[spec.style];
   if (!d || spec.hijab) return null;
   // Hanging hair falls behind the head in the turn view.
-  const t = spec.view === 'turn' ? (spec.style === 'ponytail' ? 'translate(-4 0) scale(-1 1)' : 'translate(-3.4 0)') : undefined;
+  const t = spec.view === 'turn' ? (spec.style === 'ponytail' ? 'translate(-4 0) scale(-1 1)' : spec.style === 'bun' ? 'translate(-10 3)' : 'translate(-3.4 0)') : undefined;
   return (
     <Outlined>
       <path d={d} fill={spec.hair} transform={t} />
@@ -192,11 +207,11 @@ function HairBackShape({ spec }: { spec: HeadSpec }) {
 }
 
 function HairFrontShape({ spec }: { spec: HeadSpec }) {
-  const d = HAIR_FRONT[spec.style];
+  const d = spec.view === 'turn' ? HAIR_TURN[spec.style] : HAIR_FRONT[spec.style];
   if (!d || spec.hijab) return null;
   return (
     <Outlined>
-      <path d={d} fill={spec.hair} transform={spec.view === 'turn' ? TURN_SHIFT : undefined} />
+      <path d={d} fill={spec.hair} />
     </Outlined>
   );
 }
