@@ -6,8 +6,9 @@ import type { ReactNode } from 'react';
 import type { CharacterConfig, Palette } from '../engine/types';
 import { depth, roleHex } from '../engine/color';
 import { Detail, DetailCircle, Limb, Outlined, add, type Pt } from './primitives';
+import { isSeated } from '../engine/pose';
 import {
-  EAR_L, EAR_R, FIST, HAND, HEAD, NECK, SHOE, SOLE, curls, dist, forearm, rotTo, shin, shortSleeve,
+  EAR_L, EAR_R, FIST, HAND, HEAD, NECK, POINT, SHOE, SOLE, curls, dist, forearm, rotTo, shin, shortSleeve,
   sleeveLower, sleeveUpper, thigh, trouserShin, trouserThigh, upperArm,
 } from './anatomy';
 
@@ -31,7 +32,7 @@ interface Skeleton {
 const HEAD_Y = -282;
 
 function skeleton(c: CharacterConfig): Skeleton {
-  const seated = c.body === 'sit' || c.body === 'wheelchair';
+  const seated = isSeated(c.body);
   const dy = seated ? 40 : 0;
   const sh = (side: -1 | 1): Pt => [16 * side, -240 + dy];
   const at = (x: number, y: number): Pt => [x, y + dy];
@@ -42,6 +43,20 @@ function skeleton(c: CharacterConfig): Skeleton {
       legs = [
         { pts: [[-8, -152], [-17, -82], [-28, -12]], dir: -1 },
         { pts: [[8, -152], [9, -80], [19, -12]], dir: 1 },
+      ];
+      break;
+    case 'stride':
+      // Wide, planted stance.
+      legs = [
+        { pts: [[-10, -152], [-30, -84], [-46, -12]], dir: -1 },
+        { pts: [[10, -152], [29, -84], [45, -12]], dir: 1 },
+      ];
+      break;
+    case 'sitcross':
+      // Near leg crossed over the far knee, foot lifted.
+      legs = [
+        { pts: [[-6, -114], [56, -116], [58, -12]], dir: 1 },
+        { pts: [[6, -114], [58, -126], [70, -46]], dir: 1 },
       ];
       break;
     case 'sit':
@@ -78,6 +93,21 @@ function skeleton(c: CharacterConfig): Skeleton {
       break;
     case 'present':
       R = { pts: [sh(1), at(46, -226), at(80, -240)], front: false };
+      break;
+    case 'cross':
+      L = { pts: [sh(-1), at(-29, -188), at(16, -190)], front: true };
+      R = { pts: [sh(1), at(29, -186), at(-14, -197)], front: true };
+      break;
+    case 'hips':
+      L = { pts: [sh(-1), at(-40, -194), at(-21, -160)], front: true };
+      R = { pts: [sh(1), at(40, -194), at(21, -160)], front: true };
+      break;
+    case 'cheer':
+      L = { pts: [sh(-1), at(-40, -260), at(-48, -302)], front: false };
+      R = { pts: [sh(1), at(40, -260), at(48, -302)], front: false };
+      break;
+    case 'think':
+      R = { pts: [sh(1), at(27, -198), at(6, -255)], front: true };
       break;
     case 'type':
       L = { pts: [sh(-1), at(-22, -192), at(0, -186)], front: true };
@@ -163,6 +193,7 @@ function ArmPart({ arm, c, p, isRight }: { arm: Arm; c: CharacterConfig; p: Pale
   const [s, e, h] = arm.pts;
   const long = LONG.has(c.top);
   const grip = arm.front || (isRight && c.holding !== 'none');
+  const pointing = isRight && c.arms === 'present' && c.holding === 'none';
   const handAng = rotTo(e, h);
   const rad = ((handAng + 90) * Math.PI) / 180;
   const handAt = add(h, Math.cos(rad) * 1.5, Math.sin(rad) * 1.5);
@@ -192,7 +223,7 @@ function ArmPart({ arm, c, p, isRight }: { arm: Arm; c: CharacterConfig; p: Pale
       )}
       {isRight && c.holding !== 'none' && <Outlined><Held c={c} p={p} at={add(h, 0, 6)} ang={handAng + 90} /></Outlined>}
       <Outlined><path
-        d={grip ? FIST : HAND}
+        d={pointing ? POINT : grip ? FIST : HAND}
         fill={skin}
         transform={`translate(${handAt[0].toFixed(2)} ${handAt[1].toFixed(2)}) rotate(${handAng.toFixed(2)}) scale(${isRight ? -0.8 : 0.8} 0.8)`}
       /></Outlined>
@@ -262,7 +293,7 @@ function Legs({ c, p, sk }: { c: CharacterConfig; p: Palette; sk: Skeleton }) {
 
   const hips = sk.seated
     ? `M-20,${b - 8} C-6,${b - 10} 10,${b - 10} 18,${b - 8} L24,${b + 9} C10,${b + 11} -4,${b + 11} -12,${b + 10} C-18,${b + 9} -20.5,${b + 5} -20,${b - 2} Z`
-    : `M-20.4,${b - 6} C-8,${b - 8} 8,${b - 8} 20.4,${b - 6} C20.6,${b + 2} 20,${b + 10} 18.6,${b + 16} L-18.6,${b + 16} C-20,${b + 10} -20.6,${b + 2} -20.4,${b - 6} Z`;
+    : `M-20.4,${b - 6} C-8,${b - 8} 8,${b - 8} 20.4,${b - 6} C20.6,${b + 2} 20,${b + 10} 18.6,${b + 16} Q0,${b + 30} -18.6,${b + 16} C-20,${b + 10} -20.6,${b + 2} -20.4,${b - 6} Z`;
 
   let skirt: string | null = null;
   if (c.bottom === 'skirt') {

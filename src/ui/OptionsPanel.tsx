@@ -1,3 +1,4 @@
+import { isSeated } from '../engine/pose';
 import { useState } from 'react';
 import type { CharacterConfig, Item, Palette, PaintRole, PropConfig, Scene } from '../engine/types';
 import { isValidHex, normaliseHex } from '../engine/color';
@@ -147,7 +148,7 @@ function SceneOptions({ scene, onScene, p }: { scene: Scene; onScene: (s: Scene)
 
 function CharacterOptions({ c, set, p }: { c: CharacterConfig; set: (o: Partial<CharacterConfig>) => void; p: Palette }) {
   const paint = paintOptions(p);
-  const seated = c.body === 'sit' || c.body === 'wheelchair';
+  const seated = isSeated(c.body);
   return (
     <>
       <Section title="Pose">
@@ -158,8 +159,8 @@ function CharacterOptions({ c, set, p }: { c: CharacterConfig; set: (o: Partial<
           <Chips
             label="Body"
             value={c.body}
-            onChange={(body) => set({ body, arms: (body === 'sit' || body === 'wheelchair') && c.arms === 'down' ? 'lap' : !(body === 'sit' || body === 'wheelchair') && c.arms === 'lap' ? 'down' : c.arms })}
-            options={[['stand', 'Standing'], ['walk', 'Walking'], ['sit', 'Sitting'], ['wheelchair', 'Wheelchair']] as const}
+            onChange={(body) => set({ body, arms: isSeated(body) && c.arms === 'down' ? 'lap' : !isSeated(body) && c.arms === 'lap' ? 'down' : c.arms })}
+            options={[['stand', 'Standing'], ['stride', 'Wide stance'], ['walk', 'Walking'], ['sit', 'Sitting'], ['sitcross', 'Legs crossed'], ['wheelchair', 'Wheelchair']] as const}
           />
         </Row>
         <Row label="Arms">
@@ -167,7 +168,7 @@ function CharacterOptions({ c, set, p }: { c: CharacterConfig; set: (o: Partial<
             label="Arms"
             value={c.arms}
             onChange={(arms) => set({ arms })}
-            options={[['down', 'Down'], ['wave', 'Wave'], ['hold', 'Hold'], ['talk', 'Talk'], ['present', 'Point'], ['type', 'Type'], ...(seated ? [['lap', 'On lap'] as const] : [])]}
+            options={[['down', 'Down'], ['wave', 'Wave'], ['hold', 'Hold'], ['talk', 'Talk'], ['present', 'Point'], ['think', 'Think'], ['cross', 'Crossed'], ['hips', 'On hips'], ['cheer', 'Cheer'], ['type', 'Type'], ...(seated ? [['lap', 'On lap'] as const] : [])]}
           />
         </Row>
         <Row label="Holding">

@@ -1,5 +1,6 @@
 // "Describe it" without AI: match words to tagged scenes, and compose a new
 // scene from tagged people, actions and objects.
+import { isSeated } from '../engine/pose';
 import type { CharacterConfig, Item, PropId, Scene } from '../engine/types';
 import { PRESETS, person, thing, uid, type Preset } from './scenes';
 
@@ -122,15 +123,18 @@ export function composeScene(text: string): Scene | null {
       if (holdWhat && i === 0) { p.arms = 'hold'; p.holding = holdWhat; }
       else if (talking && i === people.length - 1) p.arms = 'talk';
       else if (has(t, ['wave', 'hello', 'welcome', 'greet'])) p.arms = 'wave';
-      else if (has(t, ['present', 'pitch', 'show'])) p.arms = i === 0 ? 'present' : 'down';
-      else p.arms = p.body === 'sit' || p.body === 'wheelchair' ? 'lap' : 'down';
+      else if (has(t, ['present', 'pitch', 'show', 'point'])) p.arms = i === 0 ? 'present' : 'down';
+      else if (has(t, ['celebrat', 'cheer', 'excited', 'success', 'win'])) p.arms = 'cheer';
+      else if (has(t, ['think', 'wonder', 'consider', 'confus', 'decid'])) p.arms = 'think';
+      else if (has(t, ['wait', 'impatient', 'frustrat', 'annoy'])) p.arms = 'cross';
+      else p.arms = isSeated(p.body ?? 'stand') ? 'lap' : 'down';
     }
     p.expression = talking && i === people.length - 1 ? 'talking' : has(t, ['worried', 'stress', 'anxious', 'confused']) ? 'worried' : has(t, ['think', 'idea', 'plan']) ? 'thinking' : 'smile';
   });
 
   const W = 800, H = 600, floor = 556;
   const items: Item[] = [];
-  const twoSeated = people.length === 2 && people.every((p) => p.body === 'sit' || p.body === 'wheelchair');
+  const twoSeated = people.length === 2 && people.every((p) => isSeated(p.body ?? 'stand'));
 
   if (twoSeated) {
     const [a, b] = people;

@@ -27,8 +27,8 @@ export interface Palette {
 // ---- Characters -----------------------------------------------------------
 
 export type Age = 'child' | 'adult' | 'older';
-export type BodyPose = 'stand' | 'walk' | 'sit' | 'wheelchair';
-export type ArmPose = 'down' | 'wave' | 'hold' | 'talk' | 'present' | 'type' | 'lap';
+export type BodyPose = 'stand' | 'stride' | 'walk' | 'sit' | 'sitcross' | 'wheelchair';
+export type ArmPose = 'down' | 'wave' | 'hold' | 'talk' | 'present' | 'cross' | 'hips' | 'cheer' | 'think' | 'type' | 'lap';
 export type Holding = 'none' | 'phone' | 'tablet' | 'document' | 'mic' | 'cup' | 'pen';
 export type Expression = 'happy' | 'smile' | 'neutral' | 'talking' | 'thinking' | 'worried' | 'surprised';
 export type HairStyle = 'short' | 'side' | 'curly' | 'bun' | 'long' | 'ponytail' | 'balding' | 'curlyshort' | 'buzz';
