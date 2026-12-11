@@ -177,3 +177,8 @@ export function shade(hexIn: string, amt = -0.07): string {
 export function depth(hexIn: string): string {
   return shade(hexIn, lch(hexIn).l < 0.45 ? 0.09 : -0.07);
 }
+
+/** Strand highlight for hair: clearly lighter on dark hair, darker on light hair. */
+export function strand(hexIn: string): string {
+  return shade(hexIn, lch(hexIn).l < 0.5 ? 0.24 : -0.16);
+}
