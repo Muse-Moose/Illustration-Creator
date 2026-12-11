@@ -42,7 +42,7 @@ Everything happens on one screen, with no navigation. It has a single user (the 
 **Illustrations.** An original flat, outlined style that learns from how BYOS draws (changed 2026-12-11; no BYOS artwork is copied):
 
 - flat fills with no shading, gradients or shadows
-- one thin deep-navy outline around every part, the same width everywhere at any scale
+- one thin near-black outline around every part (about 1.9px on a 480px figure, measured from the reference vectors), the same width everywhere at any scale
 - outlines follow each part's silhouette only, so limbs never show seams; a part that overlaps another (a hand over a sleeve, an arm over a body) gets a line where it overlaps
 - body parts drawn as real vector contours: tapered arms and legs with a calf curve, hands with a thumb, a jaw and ears
 - slim proportions and simple line faces: brows, a small nose, dot eyes and a mouth that shows expression

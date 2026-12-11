@@ -2,7 +2,7 @@
 //
 // Rules every piece of art follows:
 // 1. Shapes are flat fills with no shading or gradients.
-// 2. Every part is wrapped in <Outlined>: one dark-navy contour around its
+// 2. Every part is wrapped in <Outlined>: one near-black contour around its
 //    silhouette only, so a body part never shows internal seams, while a
 //    part that overlaps another (a hand over a sleeve, an arm over a torso)
 //    gets a line where it overlaps.
@@ -13,9 +13,9 @@ import { createContext, useContext, type ReactNode } from 'react';
 export type Pt = readonly [number, number];
 
 /** Outline and detail line width in scene units. */
-export const LINE = 2;
-/** The one line colour, a deep navy rather than pure black. */
-export const OUTLINE = '#272a45';
+export const LINE = 1.3;
+/** The one line colour: near-black, as in the reference vectors. */
+export const OUTLINE = '#111111';
 
 /** Current item scale, so detail lines can stay one width across items. */
 export const ScaleContext = createContext(1);
@@ -23,7 +23,7 @@ export const ScaleContext = createContext(1);
 export const useLine = () => LINE / useContext(ScaleContext);
 
 /**
- * Draws its children twice: first with a thick navy stroke (which shows only
+ * Draws its children twice: first with a thick dark stroke (which shows only
  * outside the silhouette), then plain on top. The result is a single clean
  * contour around the union of the children.
  */

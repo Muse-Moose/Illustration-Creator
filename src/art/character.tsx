@@ -384,10 +384,15 @@ function Face({ c, p, cy }: { c: CharacterConfig; p: Palette; cy: number }) {
   let mouth: ReactNode;
   switch (c.expression) {
     case 'happy':
-      mouth = <path d={`M-5,${m - 1} Q0,${m + 6} 5,${m - 1} Z`} fill={ink} />;
+      mouth = (
+        <g>
+          <path d={`M-6.5,${m - 1.5} Q0,${m - 0.4} 6.5,${m - 1.5} Q5.6,${m + 7} 0,${m + 7} Q-5.6,${m + 7} -6.5,${m - 1.5} Z`} fill={ink} />
+          <path d={`M-5.6,${m - 0.9} Q0,${m + 0.2} 5.6,${m - 0.9} L5,${m + 1.4} Q0,${m + 2.4} -5,${m + 1.4} Z`} fill="#ffffff" />
+        </g>
+      );
       break;
     case 'smile':
-      mouth = <Detail d={`M-4,${m} Q0,${m + 3.4} 4,${m}`} color={ink} />;
+      mouth = <Detail d={`M-5,${m - 0.5} Q0,${m + 4} 5,${m - 0.5}`} color={ink} />;
       break;
     case 'neutral':
       mouth = <Detail d={`M-3,${m + 1} h6`} color={ink} />;
@@ -413,8 +418,9 @@ function Face({ c, p, cy }: { c: CharacterConfig; p: Palette; cy: number }) {
   return (
     <g>
       <Detail d={`M${0.8 + ex},${cy + 0.5} q1.8,2.6 -0.8,3.2`} color={ink} />
-      <circle cx={-6.5 + ex} cy={eyeY} r={1.8} fill={ink} />
-      <circle cx={6.5 + ex} cy={eyeY} r={1.8} fill={ink} />
+      <circle cx={-6.5 + ex} cy={eyeY} r={1.6} fill={ink} />
+      <circle cx={6.5 + ex} cy={eyeY} r={1.6} fill={ink} />
+      <Detail d={`M${-9.4 + ex},${eyeY - 1.4} Q${-6.5 + ex},${eyeY - 3.6} ${-3.6 + ex},${eyeY - 1.4} M${3.6 + ex},${eyeY - 1.4} Q${6.5 + ex},${eyeY - 3.6} ${9.4 + ex},${eyeY - 1.4}`} color={ink} />
       {brows && <Detail d={brows} color={ink} />}
       {mouth}
       {c.glasses && (
@@ -488,7 +494,7 @@ function WheelchairFront({ p }: { p: Palette }) {
 export function Character({ c, p }: { c: CharacterConfig; p: Palette }) {
   const sk = skeleton(c);
   const bs = c.age === 'child' ? 0.62 : 1;
-  const hs = c.age === 'child' ? 0.88 : 1;
+  const hs = c.age === 'child' ? 1.04 : 1.2; // heads read large, as in the reference
   const neckTop = (-262 + sk.dy) * bs;
   const headT = `translate(0 ${neckTop}) scale(${hs}) translate(0 262)`;
   const skin = p.skin[c.skin];

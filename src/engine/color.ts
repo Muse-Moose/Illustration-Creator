@@ -60,7 +60,7 @@ function keepVisible(fill: string, surfaces: string[], min = 1.35): string {
  */
 const SKIN = {
   s1: '#f7dcc4',
-  s2: '#efc4a0',
+  s2: '#f5b896',
   s3: '#dba57e',
   s4: '#c08259',
   s5: '#9a6342',
@@ -121,13 +121,13 @@ export function buildPalette(colours: string[]): Palette {
   ) as Palette['skinShade'];
 
   return {
-    ink: '#1c1b1f',
+    ink: '#111111',
     paper,
-    n1: '#f3f2ef',
-    n2: '#dfddd8',
-    n3: '#b5b2ab',
-    n4: '#6c6a65',
-    n5: '#3a3936',
+    n1: '#f1f4f8',
+    n2: '#d1d5db',
+    n3: '#9aa4b2',
+    n4: '#64748b',
+    n5: '#3a3e46',
     beige: '#e9dac3',
     brown: '#8b5c3c',
     wood: '#c49563',
